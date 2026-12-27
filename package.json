@@ -1,6 +1,9 @@
 {
 "devDependencies": {
-"wrangler":
-"latest"
+"wrangler": "latest"
+},
+"scripts": {
+"build":
+"npx wrangler pages deploy public --project-name=ai-philosopher-studio"
 }
 }
