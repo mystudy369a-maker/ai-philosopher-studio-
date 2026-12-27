@@ -62,7 +62,7 @@ IMPORTANT
 
 PHASE 3 — INTERACTIVE 3D PHILOSOPHER
 ------------------------------------
-अब Home screen में Three.js का interactive 3D scene है:
+अब Home screen में Three.js का interactive 3D scene है ok:
 - Drag करके avatar को घुमाएँ।
 - Subtle idle movement और cinematic lights.
 - Optional custom GLB model loader.
