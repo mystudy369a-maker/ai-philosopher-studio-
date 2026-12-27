@@ -364,15 +364,19 @@ $('#copyMeta').onclick=async()=>{const text=`${$('#ytTitle').value}\n\n${$('#ytD
     for(let layer=0;layer<3;layer++){ctx.beginPath();const y=h*(portrait?.69:.72)+layer*h*.07;ctx.moveTo(0,h);ctx.lineTo(0,y);for(let x=0;x<=w;x+=w/8){ctx.lineTo(x,y-Math.sin((x/w*Math.PI*2)+layer)*h*(portrait?.045:.09)-layer*h*.025);}ctx.lineTo(w,h);ctx.closePath();ctx.fillStyle=['#0b1717cc','#101b20dd','#070b10'][layer];ctx.fill();}
     // Subtle golden frame and central philosopher mark.
     ctx.strokeStyle=pal[2]+'aa';ctx.lineWidth=Math.max(2,w*.002);ctx.strokeRect(w*.045,h*.055,w*.91,h*.89);
-    try {
-  response = await env.AI.run('@cf/meta/llama-3-8b-instruct', chat);
-} catch (error) {
-  console.error('Workers AI Error:', error);
-}
-    const headline=(title.value||current?.title||'A QUESTION WORTH ASKING').toUpperCase();const maxW=portrait?w*.82:w*.67;let fs=Math.round(w*(portrait?.105:.09));let lines=wrap(headline,maxW,`700 ${fs}px Georgia`);while(lines.length>(portrait?4:3)&&fs>36){fs-=5;lines=wrap(headline,maxW,`700 ${fs}px Georgia`);}const lineH=fs*1.08;const titleY=portrait?h*.17:h*.48-(lines.length*lineH)/2;ctx.textAlign='left';ctx.textBaseline='middle';ctx.font=`700 ${fs}px Georgia`;ctx.fillStyle='#f7ecd5';ctx.shadowColor='#000';ctx.shadowBlur=18;lines.slice(0,portrait?4:3).forEach((line,i)=>ctx.fillText(line,w*.085,titleY+i*lineH,maxW));ctx.shadowBlur=0;
-    const sub=(subtitle.value||current?.topic||'THOUGHTS THAT STAY WITH YOU').trim();ctx.font=`500 ${Math.round(w*.024)}px Arial`;ctx.fillStyle=pal[2];ctx.fillText(sub.slice(0,100),w*.09,portrait?h*.80:h*.84,maxW);
-    ctx.font=`600 ${Math.round(w*.014)}px Arial`;ctx.fillStyle='#f0dfc0aa';ctx.fillText('AI PHILOSOPHER STUDIO',w*.09,portrait?h*.91:h*.93);
-  }
+    const inputs = {
+  messages: [
+    { role: 'system', content: 'You are a helpful assistant.' },
+    { role: 'user', content: prompt }
+  ]
+};
+
+response = await env.AI.run(
+  '@cf/meta/llama-3-8b-instruct',
+  inputs
+);
+
+    
   $('#updateThumbnail').addEventListener('click',draw);
   $('#downloadThumbnail').addEventListener('click',()=>{draw();canvas.toBlob(blob=>{if(!blob){alert('PNG export failed in this browser.');return;}const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='philosopher-thumbnail.png';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);},'image/png');});
   [title,subtitle,format,world].forEach(el=>el.addEventListener('input',draw));
