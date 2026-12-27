@@ -407,7 +407,7 @@ PHASE 15 – ADVANCED AUDIO MIXER
 सीमाएँ / ईमानदार जानकारी:
 - यह browser Web Audio API आधारित mixer है; अलग-अलग scene पर अलग audio clip timeline / waveform editor अभी शामिल नहीं है.
 - Ambient/SFX file loop होती है; यह precise per-scene one-shot placement नहीं है.
-- Auto-ducking narration के audio level (RMS) पर आधारित है, speech recognition नहीं.
+- Auto-ducking narration के audio level (RMS) पर आधारित है, speech recognition नहीं note.
 - Export अभी WebM है, MP4 नहीं.
 - Browser/device audio codec support बदल सकता है. मोबाइल पर 480p या 720p और छोटी duration से शुरुआत करें.
 - सभी music / sound effects के उपयोग के अधिकार आपके पास होने चाहिए.
